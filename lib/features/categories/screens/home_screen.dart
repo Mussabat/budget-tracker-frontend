@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: state.categories.length,
                 itemBuilder: (context, index) {
                   final category = state.categories[index];
-                  return CategoryCard(category: category, spent: 0.0);
+                  return CategoryCard(category: category, spent: category.totalSpent);
                 },
               ),
             );
