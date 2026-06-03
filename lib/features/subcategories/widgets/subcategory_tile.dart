@@ -64,6 +64,18 @@ class SubcategoryTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
+              icon: const Icon(Icons.receipt_long, color: Colors.blueGrey),
+              onPressed: () async {
+                await context.push(
+                  '/transactions/${subcategory.id}/${subcategory.name}/$categoryId',
+                );
+                if (context.mounted) {
+                  context.read<SubcategoryCubit>().getSubcategories(categoryId);
+                }
+              },
+              tooltip: 'View Transactions',
+            ),
+            IconButton(
               icon: const Icon(Icons.add_circle_outline, color: Colors.teal),
               onPressed: () async {
                 await context.push(

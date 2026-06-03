@@ -105,6 +105,45 @@ class ApiService {
     throw Exception('Failed to create transaction');
   }
 
+  Future<List<TransactionModel>> getTransactionsBySubcategory(int subcategoryId) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/transactions/subcategory/$subcategoryId'),
+    );
+    if (response.statusCode == 200) {
+      final List data = jsonDecode(response.body);
+      return data.map((e) => TransactionModel.fromJson(e)).toList();
+    }
+    throw Exception('Failed to load transactions');
+  }
+
+  Future<TransactionModel> updateTransaction(
+    int transactionId,
+    double amount,
+    DateTime date,
+  ) async {
+    final response = await http.put(
+      Uri.parse('$baseUrl/transactions/$transactionId'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'amount': amount,
+        'date': date.toIso8601String().split('T')[0],
+      }),
+    );
+    if (response.statusCode == 200) {
+      return TransactionModel.fromJson(jsonDecode(response.body));
+    }
+    throw Exception('Failed to update transaction');
+  }
+
+  Future<void> deleteTransaction(int transactionId) async {
+    final response = await http.delete(
+      Uri.parse('$baseUrl/transactions/$transactionId'),
+    );
+    if (response.statusCode != 200) {
+      throw Exception('Failed to delete transaction');
+    }
+  }
+
   Future<Map<String, dynamic>> getMonthlySummary(
     int categoryId,
     String month,

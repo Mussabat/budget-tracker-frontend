@@ -30,4 +30,41 @@ class TransactionCubit extends Cubit<TransactionState> {
       emit(TransactionError(e.toString()));
     }
   }
+
+  Future<void> getTransactions(int subcategoryId) async {
+    emit(TransactionLoading());
+    try {
+      final transactions = await _apiService.getTransactionsBySubcategory(subcategoryId);
+      emit(TransactionListLoaded(transactions));
+    } catch (e) {
+      emit(TransactionError(e.toString()));
+    }
+  }
+
+  Future<void> updateTransaction(
+    int transactionId,
+    double amount,
+    DateTime date,
+    int subcategoryId,
+  ) async {
+    emit(TransactionLoading());
+    try {
+      await _apiService.updateTransaction(transactionId, amount, date);
+      final transactions = await _apiService.getTransactionsBySubcategory(subcategoryId);
+      emit(TransactionListLoaded(transactions));
+    } catch (e) {
+      emit(TransactionError(e.toString()));
+    }
+  }
+
+  Future<void> deleteTransaction(int transactionId, int subcategoryId) async {
+    emit(TransactionLoading());
+    try {
+      await _apiService.deleteTransaction(transactionId);
+      final transactions = await _apiService.getTransactionsBySubcategory(subcategoryId);
+      emit(TransactionListLoaded(transactions));
+    } catch (e) {
+      emit(TransactionError(e.toString()));
+    }
+  }
 }
