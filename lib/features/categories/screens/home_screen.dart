@@ -69,8 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(_greeting, style: Theme.of(context).textTheme.bodySmall),
-          Text('Budget Tracker',
-              style: Theme.of(context).textTheme.titleLarge),
+          Text('Budget Tracker', style: Theme.of(context).textTheme.titleLarge),
         ],
       ),
       actions: [
@@ -88,20 +87,21 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildSummaryHeader(
-      BuildContext context, List<CategoryModel> categories) {
-    final totalBudget =
-        categories.fold(0.0, (sum, c) => sum + c.budgetLimit);
-    final totalSpent =
-        categories.fold(0.0, (sum, c) => sum + c.totalSpent);
+    BuildContext context,
+    List<CategoryModel> categories,
+  ) {
+    final totalBudget = categories.fold(0.0, (sum, c) => sum + c.budgetLimit);
+    final totalSpent = categories.fold(0.0, (sum, c) => sum + c.totalSpent);
     final remaining = totalBudget - totalSpent;
-    final progress =
-        totalBudget > 0 ? (totalSpent / totalBudget).clamp(0.0, 1.0) : 0.0;
+    final progress = totalBudget > 0
+        ? (totalSpent / totalBudget).clamp(0.0, 1.0)
+        : 0.0;
     final isOver = remaining < 0;
     final pct = (progress * 100).toStringAsFixed(0);
 
     return SliverToBoxAdapter(
       child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        margin: const EdgeInsets.fromLTRB(30, 20, 30, 8),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -123,11 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _ArcProgress(
-                  progress: progress,
-                  pct: pct,
-                  isOver: isOver,
-                ),
+                _ArcProgress(progress: progress, pct: pct, isOver: isOver),
                 const SizedBox(width: 20),
                 Expanded(
                   child: Column(
@@ -171,12 +167,14 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 children: [
                   _StatCell(
-                      label: 'Budget',
-                      value: '£${totalBudget.toStringAsFixed(2)}'),
+                    label: 'Budget',
+                    value: '£${totalBudget.toStringAsFixed(2)}',
+                  ),
                   _VertDivider(),
                   _StatCell(
-                      label: 'Spent',
-                      value: '£${totalSpent.toStringAsFixed(2)}'),
+                    label: 'Spent',
+                    value: '£${totalSpent.toStringAsFixed(2)}',
+                  ),
                   _VertDivider(),
                   _StatCell(
                     label: 'Remaining',
@@ -197,18 +195,16 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildSectionHeader(BuildContext context) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+        padding: const EdgeInsets.fromLTRB(30, 24, 30, 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Categories',
-                style: Theme.of(context).textTheme.titleMedium),
+            Text('Categories', style: Theme.of(context).textTheme.titleMedium),
             Text(
               DateFormat('MMMM yyyy').format(DateTime.now()),
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppTheme.muted),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppTheme.muted),
             ),
           ],
         ),
@@ -236,15 +232,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: AppTheme.errorColor.withValues(alpha: 0.08),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.wifi_off_rounded,
-                    size: 40, color: AppTheme.muted),
+                child: const Icon(
+                  Icons.wifi_off_rounded,
+                  size: 40,
+                  color: AppTheme.muted,
+                ),
               ),
               const SizedBox(height: 16),
-              Text('Could not load data',
-                  style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Could not load data',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 4),
-              Text(state.message,
-                  style: Theme.of(context).textTheme.bodySmall),
+              Text(state.message, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
         ),
@@ -263,29 +263,35 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: AppTheme.primary.withValues(alpha: 0.08),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.category_rounded,
-                      size: 40, color: AppTheme.primary),
+                  child: const Icon(
+                    Icons.category_rounded,
+                    size: 40,
+                    color: AppTheme.primary,
+                  ),
                 ),
                 const SizedBox(height: 16),
-                Text('No categories yet',
-                    style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  'No categories yet',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 4),
-                Text('Add a category to get started',
-                    style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  'Add a category to get started',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ],
             ),
           ),
         );
       }
       return SliverPadding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: const EdgeInsets.fromLTRB(30, 8, 30, 150),
         sliver: SliverList.separated(
           itemCount: state.categories.length,
           separatorBuilder: (context, i) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
             final category = state.categories[index];
-            return CategoryCard(
-                category: category, spent: category.totalSpent);
+            return CategoryCard(category: category, spent: category.totalSpent);
           },
         ),
       );
@@ -299,8 +305,11 @@ class _ArcProgress extends StatelessWidget {
   final String pct;
   final bool isOver;
 
-  const _ArcProgress(
-      {required this.progress, required this.pct, required this.isOver});
+  const _ArcProgress({
+    required this.progress,
+    required this.pct,
+    required this.isOver,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -421,9 +430,7 @@ class _StatusBadge extends StatelessWidget {
             width: 6,
             height: 6,
             decoration: BoxDecoration(
-              color: isOver
-                  ? const Color(0xFFFCA5A5)
-                  : const Color(0xFF6EE7B7),
+              color: isOver ? const Color(0xFFFCA5A5) : const Color(0xFF6EE7B7),
               shape: BoxShape.circle,
             ),
           ),
@@ -447,8 +454,11 @@ class _StatCell extends StatelessWidget {
   final String value;
   final bool highlight;
 
-  const _StatCell(
-      {required this.label, required this.value, this.highlight = false});
+  const _StatCell({
+    required this.label,
+    required this.value,
+    this.highlight = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -469,9 +479,7 @@ class _StatCell extends StatelessWidget {
             value,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: highlight
-                  ? const Color(0xFFFCA5A5)
-                  : Colors.white,
+              color: highlight ? const Color(0xFFFCA5A5) : Colors.white,
               fontSize: 13,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.3,

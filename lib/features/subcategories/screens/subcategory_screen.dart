@@ -117,7 +117,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
                   .getSubcategories(widget.categoryId),
               child: ListView.separated(
                 padding:
-                    const EdgeInsets.fromLTRB(16, 16, 16, 100),
+                    const EdgeInsets.fromLTRB(30, 30, 30, 150),
                 itemCount: state.subcategories.length,
                 separatorBuilder: (context, i) =>
                     const SizedBox(height: 10),
