@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/api/api_service.dart';
+import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/features/categories/cubit/category_cubit.dart';
 import 'package:frontend/features/subcategories/cubit/subcategory_cubit.dart';
 import 'package:frontend/features/transactions/cubit/transaction_cubit.dart';
@@ -28,10 +29,9 @@ class MyApp extends StatelessWidget {
       child: MaterialApp.router(
         title: 'Budget Tracker',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-          useMaterial3: true,
-        ),
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeMode.system,
         routerConfig: appRouter,
       ),
     );

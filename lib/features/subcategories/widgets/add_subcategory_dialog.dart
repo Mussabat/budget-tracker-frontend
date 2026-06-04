@@ -29,14 +29,22 @@ class _AddSubcategoryDialogState extends State<AddSubcategoryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Add Subcategory'),
+      title: const Row(
+        children: [
+          Icon(Icons.add_circle_rounded, size: 22),
+          SizedBox(width: 10),
+          Text('Add Subcategory'),
+        ],
+      ),
       content: TextField(
         controller: _controller,
         autofocus: true,
+        textCapitalization: TextCapitalization.sentences,
         decoration: const InputDecoration(
-          labelText: 'Subcategory Name',
-          border: OutlineInputBorder(),
+          labelText: 'Name',
+          hintText: 'e.g. Groceries',
         ),
+        onSubmitted: (_) => _submit(context),
       ),
       actions: [
         TextButton(
@@ -44,19 +52,21 @@ class _AddSubcategoryDialogState extends State<AddSubcategoryDialog> {
           child: const Text('Cancel'),
         ),
         ElevatedButton(
-          onPressed: () {
-            final name = _controller.text.trim();
-            if (name.isNotEmpty) {
-              context.read<SubcategoryCubit>().createSubcategory(
-                name,
-                widget.categoryId,
-              );
-              Navigator.pop(context);
-            }
-          },
+          onPressed: () => _submit(context),
           child: const Text('Add'),
         ),
       ],
     );
+  }
+
+  void _submit(BuildContext context) {
+    final name = _controller.text.trim();
+    if (name.isNotEmpty) {
+      context.read<SubcategoryCubit>().createSubcategory(
+            name,
+            widget.categoryId,
+          );
+      Navigator.pop(context);
+    }
   }
 }

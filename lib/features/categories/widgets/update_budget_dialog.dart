@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/features/categories/cubit/category_cubit.dart';
 import 'package:frontend/models/category_model.dart';
 
 class UpdateBudgetDialog extends StatefulWidget {
   final CategoryModel category;
 
-  const UpdateBudgetDialog({
-    super.key,
-    required this.category,
-  });
+  const UpdateBudgetDialog({super.key, required this.category});
 
   @override
   State<UpdateBudgetDialog> createState() => _UpdateBudgetDialogState();
@@ -36,16 +34,47 @@ class _UpdateBudgetDialogState extends State<UpdateBudgetDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final color = AppTheme.categoryColor(widget.category.name);
     return AlertDialog(
-      title: Text('Set Budget for ${widget.category.name}'),
-      content: TextField(
-        controller: _controller,
-        keyboardType: TextInputType.number,
-        decoration: const InputDecoration(
-          labelText: 'Budget Limit (£)',
-          border: OutlineInputBorder(),
-          prefixText: '£ ',
-        ),
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(AppTheme.categoryIcon(widget.category.name),
+                color: color, size: 18),
+          ),
+          const SizedBox(width: 10),
+          Text('Set Budget'),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.category.name,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: AppTheme.muted),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            keyboardType:
+                const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(
+              labelText: 'Budget Limit',
+              prefixText: '£ ',
+              hintText: '0.00',
+            ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
