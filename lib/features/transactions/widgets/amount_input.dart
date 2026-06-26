@@ -15,7 +15,7 @@ class AmountInput extends StatelessWidget {
       style: const TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.w700,
-        color: AppTheme.onSurface,
+        color: Color.fromARGB(255, 213, 219, 233),
       ),
       decoration: const InputDecoration(
         labelText: 'Amount',
@@ -23,7 +23,7 @@ class AmountInput extends StatelessWidget {
         prefixStyle: TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.w700,
-          color: AppTheme.primary,
+          color: Color.fromARGB(255, 214, 214, 232),
         ),
         hintText: '0.00',
       ),
